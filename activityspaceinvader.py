@@ -15,14 +15,14 @@ pygame.init()
 
 screen = pygame.display.set_mode((screen_sx,screen_sy))
 
-bgimage = pygame.image.load("background.png")
+bgimage = pygame.image.load("download.jpg")
 
 pygame.display.set_caption("space invader")
 
-ufo = pygame.image.load("ufo.png")
+ufo = pygame.image.load("ufo.avif")
 pygame.display.set_icon("ufo.png")
 
-playerimage = pygame.image.load("player.png")
+playerimage = pygame.image.load("download(1).jpg")
 
 playx,play = ps_x,ps_y
 
@@ -87,6 +87,67 @@ def fire_bullet(x,y):
 def is_collision(enemyx,enemyy,bulletx,bullety):
     distance = math.sqrt((enemyx- bulletx)**2 + (enemyy- bullety)**2)
     return distance < collision_dis
+
+
+running = True
+
+while running:
+    screen.fill(0,0,0)
+    screen.blit(bgimage,(0,0))
+
+    for event in pygame.event.get():
+        if event == pygame.quit():
+            running = False
+        if event.type == pygame.KEYDOWN:
+            if event.type == pygame.K_LEFT:
+                playerxchange = -5
+            if event.type == pygame.K_RIGHT:
+                playerxchange = 5
+
+            if event.key == pygame.K_SPACE and bullet_state == "ready":
+                bulletx = playx
+                fire_bullet(bulletx,bullety)
+        if event.type == pygame.KEY_UP and event.key in [pygame.K_LEFT,pygame.K_RIGHT]:
+            playerxchange = 0
+
+    playx += playerxchange
+    playx = max(0,min(playx,screen_sx - 64))
+
+    for i in range(no_en):
+        if enemyy[i] > 340:
+            for j in range(no_en):
+                enemyy[j]  = 2000
+            game_o()
+            break
+            
+        enemyx[i] += en_xchange[i]
+        if enemyx[i] <= 0 or enemyx[i] > screen_sy -64:
+            en_xchange[i] *= -1
+            enemyy[i] +=en_ychange[i]
+        
+
+        if is_collision(enemyx[i],enemyy[i],bulletx,bullety):
+            bullety = ps_y
+            bullet_state = "ready"
+            score_value += 1
+            enemyx[i] = random.randint(0,screen_sy - 64)
+            enemyy[i] = random.randint(em_srx,em_sry)
+        
+
+        draw_enemy(enemyx[i],enemyy[i],i)
+    
+    if bullety <= 0:
+        bullety = ps_y
+        bullet_state = "ready"
+    
+    elif bullet_state == "fire":
+        fire_bullet(bulletx,bullety)
+        bullety -= bullety_change
+    
+    draw_player(playx,play)
+    showscore(textx,texty)
+    pygame.display.update()
+
 
 
     
