@@ -20,7 +20,7 @@ bgimage = pygame.image.load("download.jpg")
 pygame.display.set_caption("space invader")
 
 ufo = pygame.image.load("ufo.avif")
-pygame.display.set_icon("ufo.png")
+pygame.display.set_icon("ufo.avif")
 
 playerimage = pygame.image.load("download(1).jpg")
 
@@ -38,7 +38,7 @@ en_ychange = []
 no_en = 6
 
 for i in range(no_en):
-    enemyimage.append(pygame.image.load("enemy.png"))
+    enemyimage.append(pygame.image.load("ufo.avif"))
     enemyx.append(random.randint(0,screen_sx-64))
     enemyy.append(random.randint(em_sry.em_srx))
     en_xchange.append(emspeedx)
